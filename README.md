@@ -144,3 +144,23 @@ Electron · electron-vite · React 19 · Tailwind CSS 4 · Vercel AI SDK v6 · E
 ## License
 
 [MIT](LICENSE) — contributions welcome.
+
+
+## opencode agent backend (Linux/macOS)
+
+OpenDex can use a local [opencode](https://opencode.ai) coding agent as its brain. Pick **opencode (coding agent)** in Settings → Model (or during onboarding). Each spoken or typed request is handed to opencode with 'opencode run --format json'; opencode does the work with its own model, credentials and tools (file edits, shell, search) in the project folder you choose, and OpenDex streams its reply to the transcript and TTS. opencode tool calls appear as activity banners/cards ("opencode · Write path/to/file").
+
+Settings (config section 'opencode'):
+
+- **Project directory**: where opencode works. Empty = home folder.
+- **Connection**: the opencode background service (default, auto-started by the CLI), a server URL from 'opencode serve' ('--server'), or a private standalone server per request.
+- **Model**: optional passthrough in provider/model form; empty = opencode's configured default.
+- **Agent**: optional opencode agent name (build, plan…).
+- **Permissions**: auto-approve ('--auto', the default, needed hands-free) or opencode's own rules.
+- **opencode binary**: empty = ~/.opencode/bin/opencode, then PATH.
+
+One OpenDex conversation maps to one opencode session (new conversation = new session). OpenDex never reads opencode credentials; the CLI handles auth.
+
+Smoke test without Electron: 'OPENDEX_OPENCODE_DIR=/path/to/project pnpm smoke:opencode "create notes.txt saying hi"'.
+
+Scripted input for headless boxes and demos: start with 'OPENDEX_COMMAND_INBOX=/tmp/inbox.txt pnpm dev', then each line appended to that file is submitted as if typed ('/new' starts a new conversation).
