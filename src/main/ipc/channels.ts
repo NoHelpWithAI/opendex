@@ -39,6 +39,8 @@ export const IPC = {
   transcribe: "stt:transcribe",
   // LLM: probe Apple on-device model availability (for the provider picker)
   llmAppleAvailability: "llm:apple-availability",
+  // LLM: probe the local opencode CLI (version + resolved paths)
+  llmOpencodeStatus: "llm:opencode-status",
   // main → renderer event: global push-to-talk hotkey pressed
   pushToTalk: "push-to-talk",
   // main → renderer event: global emergency-stop hotkey pressed

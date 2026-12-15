@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Cloud, Cpu, KeyRound, Network, type LucideIcon } from "lucide-react";
+import { Check, Cloud, Cpu, KeyRound, Network, TerminalSquare, type LucideIcon } from "lucide-react";
 import type {
   DeepPartial,
   LlmProvider,
@@ -22,6 +22,7 @@ const PROVIDER_ICON: Record<LlmProvider, LucideIcon> = {
   xai: KeyRound,
   gateway: Network,
   opendex: Cloud,
+  opencode: TerminalSquare,
 };
 
 const CUSTOM = "__custom__";
@@ -167,7 +168,9 @@ function ProviderCard({
           : "Unavailable"
       : meta.id === "gateway"
         ? "Advanced"
-        : undefined;
+        : meta.id === "opencode"
+          ? "Agent"
+          : undefined;
 
   const body = appleUnavailable && apple.reason ? apple.reason : meta.blurb;
 
@@ -283,6 +286,8 @@ function ProviderConfig({
         </>
       ) : null}
 
+      {meta.id === "opencode" && <OpencodeSettings data={data} setConfig={setConfig} />}
+
       {meta.auth === "key" && meta.secretName && (
         <SecretField
           label={`${meta.label} API key`}
@@ -302,6 +307,97 @@ function ProviderConfig({
           onSave={(v) => setSecret(meta.secretName!, v)}
         />
       )}
+    </div>
+  );
+}
+
+interface OpencodeStatusState {
+  loading: boolean;
+  available: boolean;
+  version?: string;
+  binary?: string;
+  directory?: string;
+  reason?: string;
+}
+
+/** Extra settings for the opencode agent backend: where it runs, how OpenDex
+ *  reaches it, and a live status line from the local CLI. */
+function OpencodeSettings({
+  data,
+  setConfig,
+}: {
+  data: PublicConfig;
+  setConfig: (patch: DeepPartial<OpenDexConfig>) => void;
+}) {
+  const oc = data.config.opencode;
+  const [status, setStatus] = useState<OpencodeStatusState>({ loading: true, available: false });
+  useEffect(() => {
+    let active = true;
+    window.opendex
+      .opencodeStatus()
+      .then((r) => active && setStatus({ loading: false, ...r }))
+      .catch((err) => active && setStatus({ loading: false, available: false, reason: String(err) }));
+    return () => {
+      active = false;
+    };
+  }, [oc.binary, oc.directory]);
+
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-xs text-muted-foreground">
+        {status.loading
+          ? "Checking for opencode…"
+          : status.available
+            ? "Found opencode " + (status.version ?? "") + " at " + status.binary + ". Working in " + status.directory + "."
+            : "opencode not found (" + (status.reason ?? "unknown error") + "). Install it from opencode.ai or set its path below."}
+      </p>
+      <TextField
+        label="Project directory"
+        hint="Folder opencode works in (reads, edits and runs commands here). Empty = your home folder."
+        value={oc.directory}
+        placeholder="~/projects/my-app"
+        onChange={(v) => setConfig({ opencode: { directory: v } })}
+      />
+      <SelectField
+        label="Connection"
+        value={oc.serverMode}
+        options={[
+          { value: "service", label: "opencode background service (default)" },
+          { value: "url", label: "Server URL…" },
+          { value: "standalone", label: "Private server per request" },
+        ]}
+        onChange={(v) => setConfig({ opencode: { serverMode: v } })}
+      />
+      {oc.serverMode === "url" && (
+        <TextField
+          label="Server URL"
+          hint="An opencode serve instance, e.g. http://127.0.0.1:4096."
+          value={oc.serverUrl}
+          onChange={(v) => setConfig({ opencode: { serverUrl: v } })}
+        />
+      )}
+      <TextField
+        label="Agent"
+        hint="opencode agent name, e.g. build or plan. Empty = opencode's default agent."
+        value={oc.agent}
+        onChange={(v) => setConfig({ opencode: { agent: v } })}
+      />
+      <SelectField
+        label="Permissions"
+        hint="Hands-free voice needs auto-approve; otherwise opencode may stop at its permission prompts."
+        value={oc.autoApprove ? "auto" : "ask"}
+        options={[
+          { value: "auto", label: "Auto-approve (not explicitly denied)" },
+          { value: "ask", label: "Use opencode's rules" },
+        ]}
+        onChange={(v) => setConfig({ opencode: { autoApprove: v === "auto" } })}
+      />
+      <TextField
+        label="opencode binary"
+        hint="Empty = ~/.opencode/bin/opencode, then PATH."
+        value={oc.binary}
+        onChange={(v) => setConfig({ opencode: { binary: v } })}
+      />
     </div>
   );
 }

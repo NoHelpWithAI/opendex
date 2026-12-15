@@ -192,6 +192,17 @@ const opendex = {
     return ipcRenderer.invoke(IPC.llmAppleAvailability);
   },
 
+  /** Probe the local opencode CLI used by the "opencode" provider. */
+  opencodeStatus(): Promise<{
+    available: boolean;
+    version?: string;
+    binary: string;
+    directory: string;
+    reason?: string;
+  }> {
+    return ipcRenderer.invoke(IPC.llmOpencodeStatus);
+  },
+
   /** Subscribe to the global push-to-talk hotkey. Returns an unsubscribe fn. */
   onPushToTalk(handler: () => void): () => void {
     const listener = () => handler();
