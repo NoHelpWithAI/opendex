@@ -107,6 +107,21 @@ export const LLM_PROVIDERS: LlmProviderMeta[] = [
     ],
   },
   {
+    id: "opencode",
+    label: "opencode (coding agent)",
+    blurb: "Hand requests to your local opencode agent. It edits files and runs commands in a project.",
+    kind: "local",
+    auth: "none",
+    supportsTools: true,
+    // Empty id = whatever model opencode itself is configured with.
+    models: [
+      { id: "", label: "opencode default (from opencode.json)" },
+      { id: "opencode/deepseek-v4.1-flash-free", label: "opencode/deepseek-v4.1-flash-free" },
+      { id: "opencode/big-pickle", label: "opencode/big-pickle" },
+    ],
+    note: "opencode uses its own models, credentials and tools. OpenDex's built-in skills are not used with this provider.",
+  },
+  {
     id: "gateway",
     label: "Vercel AI Gateway",
     blurb: "Advanced — one key, any provider. Use a provider/model id.",

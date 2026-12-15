@@ -22,6 +22,7 @@ import {
   type WindowMode,
 } from "./ipc/channels";
 import { streamChat } from "./agent/chat";
+import { checkOpencode, streamOpencode } from "./agent/opencode/backend";
 import { resolveModel, checkAppleAvailability } from "./agent/llm/resolve-model";
 import { buildRealtimeInstructions, buildSystemPrompt } from "./agent/system-prompt";
 import {
@@ -53,6 +54,7 @@ import {
 import type { DeepPartial, OpenDexConfig, SecretName, SttProvider } from "./config/schema";
 import { initAutoUpdater } from "./updater";
 import { initAnalytics, track } from "./analytics";
+import { startCommandInbox } from "./dev/command-inbox";
 
 // Load a dev .env first; initConfig() then layers the user's saved config on
 // top (config values win; .env remains a fallback for unset secrets).
@@ -545,6 +547,30 @@ function registerIpc() {
       // Resolve the configured provider to a model (may throw for an unset key,
       // an unavailable Apple model, or the not-yet-built subscription). The
       // catch below turns it into a spoken apology.
+      const sendDelta = (delta: string) => {
+        if (!ac.signal.aborted && !sender.isDestroyed()) {
+          sender.send(IPC.chatDelta(requestId), delta);
+        }
+      };
+      // opencode provider: the local opencode agent does the whole turn (its
+      // own model, tools and session); we only relay text + tool activity.
+      if (config.llm.provider === "opencode" && !briefing) {
+        const responseMessages = await streamOpencode({
+          messages,
+          config,
+          signal: ac.signal,
+          onDelta: sendDelta,
+          onToolCall: (call) => {
+            track("tool_used", { tool_name: call.toolName });
+            if (!ac.signal.aborted && !sender.isDestroyed()) sender.send(IPC.chatTool(requestId), call);
+          },
+          onToolResult: (result) => {
+            if (!ac.signal.aborted && !sender.isDestroyed()) sender.send(IPC.chatToolResult(requestId), result);
+          },
+        });
+        if (!sender.isDestroyed()) sender.send(IPC.chatDone(requestId), responseMessages);
+        return;
+      }
       const model = await resolveModel(config);
       const responseMessages = await streamChat({
         messages,
@@ -736,6 +762,8 @@ function registerIpc() {
 
   // Probe whether the Apple on-device model can run (gates the provider picker).
   ipcMain.handle(IPC.llmAppleAvailability, () => checkAppleAvailability());
+  // Probe the local opencode CLI (provider picker status line).
+  ipcMain.handle(IPC.llmOpencodeStatus, () => checkOpencode(getConfig()));
 
   // Permission gate: the renderer answers a sensitive-tool prompt.
   ipcMain.on(
@@ -904,6 +932,8 @@ app.whenReady().then(() => {
 
   registerPushToTalkHotkey();
   registerInterruptHotkey();
+  // Opt-in scripted input (OPENDEX_COMMAND_INBOX) for headless boxes/demos.
+  startCommandInbox(() => mainWindow);
   registerSummonHotkey();
   initAutoUpdater();
 

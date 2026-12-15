@@ -39,6 +39,10 @@ export async function resolveModel(config: OpenDexConfig): Promise<LanguageModel
       if (!available) throw new Error(reason || "Apple Intelligence is unavailable");
       return appleAI("apple-on-device");
     }
+    case "opencode":
+      // Never routed through the AI SDK: the chat handler sends these turns
+      // to agent/opencode/backend.ts instead.
+      throw new Error("opencode turns are handled by the opencode backend");
     case "opendex":
       throw new Error("the OpenDex subscription isn't available yet");
     case "gateway":

@@ -22,7 +22,11 @@ export type RealtimeProvider = "gateway" | "openai";
  *  `openai`/`anthropic`/`xai` are bring-your-own-key; `gateway` is the Vercel AI
  *  Gateway (one key, any provider); `opendex` is our hosted subscription
  *  (reserved — not implemented yet). */
-export type LlmProvider = "apple" | "openai" | "anthropic" | "xai" | "gateway" | "opendex";
+export type LlmProvider = "apple" | "openai" | "anthropic" | "xai" | "gateway" | "opendex" | "opencode";
+/** How OpenDex reaches opencode when it is the agent backend: the background
+ *  opencode service (CLI default, auto-started), an explicit server URL, or a
+ *  private standalone server per request. */
+export type OpencodeServerMode = "service" | "url" | "standalone";
 /** How a provider authenticates: `none` (local), `key` (user-pasted secret), or
  *  `account` (a session we manage — reserved for the OpenDex subscription). */
 export type ProviderAuth = "none" | "key" | "account";
@@ -54,6 +58,26 @@ export interface OpenDexConfig {
      *  ("anthropic/claude-sonnet-4-6"), bare id for direct providers
      *  ("gpt-5"), ignored for apple (single on-device model). */
     model: string;
+  };
+  /** Settings for the "opencode" provider, which hands each request to a local
+   *  opencode coding agent (it owns the model, tools and credentials). The
+   *  model passthrough is llm.model in provider/model form; empty = opencode's
+   *  own configured default. */
+  opencode: {
+    serverMode: OpencodeServerMode;
+    /** Server URL when serverMode is "url", e.g. http://127.0.0.1:4096. */
+    serverUrl: string;
+    /** Project directory opencode works in. Empty = home directory. */
+    directory: string;
+    /** opencode agent name (e.g. "build"). Empty = opencode's default agent. */
+    agent: string;
+    /** Path to the opencode binary. Empty = auto (~/.opencode/bin, then PATH). */
+    binary: string;
+    /** Auto-approve opencode permissions that are not explicitly denied (--auto).
+     *  Needed for hands-free edits/commands; off = opencode may refuse. */
+    autoApprove: boolean;
+    /** Ask opencode to keep its final reply short and speakable. */
+    voiceHint: boolean;
   };
   tts: {
     engine: TtsEngine;
@@ -143,6 +167,15 @@ export const DEFAULT_CONFIG: OpenDexConfig = {
   // (which only had `llm.model`) keep working after upgrade. First-run
   // onboarding forces an explicit choice regardless.
   llm: { provider: "gateway", model: "anthropic/claude-sonnet-4-6" },
+  opencode: {
+    serverMode: "service",
+    serverUrl: "",
+    directory: "",
+    agent: "",
+    binary: "",
+    autoApprove: true,
+    voiceHint: true,
+  },
   tts: {
     engine: "elevenlabs",
     elevenLabs: { voiceId: "JBFqnCBsd6RMkjVDRZzb", modelId: "eleven_turbo_v2_5" },
