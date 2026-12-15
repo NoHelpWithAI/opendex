@@ -2,7 +2,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { createXai } from "@ai-sdk/xai";
 import type { LanguageModel } from "ai";
-import type { OpenDexConfig } from "../../config/schema";
+import type { OpenDexConfig } from "../../../contracts/schema";
 
 /** Result of probing whether the Apple on-device model can be used right now. */
 export interface AppleAvailability {

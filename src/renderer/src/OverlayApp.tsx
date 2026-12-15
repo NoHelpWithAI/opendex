@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ToolActivityBanner, StopControl } from "@/components/tool-activity-banner";
-import type { SessionState } from "../../main/ipc/channels";
+import type { SessionState } from "../../contracts/channels";
 
 // The always-on-top action HUD. This is a separate, transparent, click-through
 // window (see createOverlayWindow in the main process) so the agent's actions

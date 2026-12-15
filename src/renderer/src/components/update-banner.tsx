@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { UpdateStatusPayload } from "../../../main/ipc/channels";
+import type { UpdateStatusPayload } from "../../../contracts/channels";
 
 /**
  * Surfaces auto-update progress + errors as a small top-center pill (matching

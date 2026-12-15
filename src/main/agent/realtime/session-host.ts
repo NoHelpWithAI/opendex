@@ -17,7 +17,7 @@ import {
   RUN_TASK_TOOL,
   type RealtimeClientMessage,
   type RealtimeServerNotice,
-} from "../../ipc/channels";
+} from "../../../contracts/channels";
 
 type RealtimeCodec = ReturnType<typeof gateway.experimental_realtime>;
 type RealtimeClientEvent = Parameters<RealtimeCodec["serializeClientEvent"]>[0];

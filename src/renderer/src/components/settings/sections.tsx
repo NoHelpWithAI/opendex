@@ -13,12 +13,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "../ui/button";
-import type { PublicConfig } from "../../../../main/config/schema";
+import type { PublicConfig } from "../../../../contracts/schema";
 import type {
   DeepPartial,
   OpenDexConfig,
   SecretName,
-} from "../../../../main/config/schema";
+} from "../../../../contracts/schema";
 import {
   SecretField,
   SegmentedControl,
@@ -30,7 +30,7 @@ import { useSystemVoices } from "@/lib/use-system-voices";
 import {
   REALTIME_MODELS,
   getRealtimeModelMeta,
-} from "../../../../main/config/realtime-models";
+} from "../../../../contracts/realtime-models";
 import { ThemePicker } from "@/components/themes/theme-picker";
 import { SKILL_METAS } from "@skills/metas";
 import {

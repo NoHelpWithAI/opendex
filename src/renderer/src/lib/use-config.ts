@@ -4,7 +4,7 @@ import type {
   OpenDexConfig,
   PublicConfig,
   SecretName,
-} from "../../../main/config/schema";
+} from "../../../contracts/schema";
 
 export interface UseConfigResult {
   data: PublicConfig | null;

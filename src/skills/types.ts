@@ -1,5 +1,6 @@
 import type { ZodType } from "zod";
 import type { Tool } from "ai";
+import type { OpenDexConfig } from "../contracts/schema";
 
 // ── Skill model (shared / main process) ─────────────────────────────────────
 // A skill bundles one or more related tools the agent can call. Each skill lives
@@ -37,7 +38,9 @@ export interface SkillTool {
   inputSchema: ZodType;
   /** Build a short human summary of a call, shown in the permission prompt. */
   summarize?: (input: unknown) => string;
-  execute: (input: never) => Promise<unknown>;
+  /** Runs the tool. `ctx` carries per-turn state from the host, so a skill never
+   *  reaches into the main process (config store etc.) itself. */
+  execute: (input: never, ctx: SkillContext) => Promise<unknown>;
   /** Optional: convert the execute result into model-facing content (e.g. an image). */
   toModelOutput?: ToModelOutput;
 }
@@ -49,6 +52,12 @@ export interface Skill extends SkillMeta {
   /** Optional operating instructions appended to the system prompt when this
    *  skill is enabled (non-briefing turns) — e.g. how to drive computer-use. */
   systemPrompt?: string;
+}
+
+/** Per-turn context the host hands every tool call. */
+export interface SkillContext {
+  /** The config this turn runs with (already merged + current). */
+  config: OpenDexConfig;
 }
 
 /** Asks the user to approve a sensitive action; resolves true if allowed. */

@@ -10,7 +10,7 @@ import {
   type PublicConfig,
   type SecretName,
   type SecretsPresence,
-} from "./schema";
+} from "../../contracts/schema";
 
 // Hand-rolled config store (no external dep). Non-secret prefs live in
 // config.json; secrets live in secrets.json encrypted with the OS keychain via

@@ -20,7 +20,7 @@ import {
   type SessionState,
   type ViewCommand,
   type WindowMode,
-} from "./ipc/channels";
+} from "../contracts/channels";
 import { streamChat } from "./agent/chat";
 import { resolveModel, checkAppleAvailability } from "./agent/llm/resolve-model";
 import { buildRealtimeInstructions, buildSystemPrompt } from "./agent/system-prompt";
@@ -30,8 +30,9 @@ import {
   startRealtimeSession,
 } from "./agent/realtime/session-host";
 import { buildRealtimeToolDefs, directRealtimeSkills } from "./agent/realtime/realtime-tools";
-import { getRealtimeModelMeta } from "./config/realtime-models";
+import { getRealtimeModelMeta } from "../contracts/realtime-models";
 import { buildToolSet, skillSystemPrompts } from "../skills/registry";
+import { INSTALLED_SKILLS } from "./skills";
 import {
   makePermissionRequester,
   pendingPermissions,
@@ -50,7 +51,7 @@ import {
   setSecret,
   updateConfig,
 } from "./config/store";
-import type { DeepPartial, OpenDexConfig, SecretName, SttProvider } from "./config/schema";
+import type { DeepPartial, OpenDexConfig, SecretName, SttProvider } from "../contracts/schema";
 import { initAutoUpdater } from "./updater";
 import { initAnalytics, track } from "./analytics";
 
@@ -535,9 +536,10 @@ function registerIpc() {
     const system = buildSystemPrompt({
       config,
       briefing,
-      skillPrompts: briefing ? [] : skillSystemPrompts(config),
+      skillPrompts: briefing ? [] : skillSystemPrompts(INSTALLED_SKILLS, config),
     });
     const tools = buildToolSet({
+      skills: INSTALLED_SKILLS,
       config,
       requestPermission: makePermissionRequester(sender),
     });
@@ -625,13 +627,14 @@ function registerIpc() {
       const sender = event.sender;
       const previousSession = realtimeSessionBySender.get(sender.id);
       if (previousSession) endRealtimeSession(previousSession);
-      const skillPrompts = directRealtimeSkills(config)
+      const skillPrompts = directRealtimeSkills(INSTALLED_SKILLS, config)
         .map((s) => s.systemPrompt)
         .filter((p): p is string => Boolean(p));
       // Only the direct (non-image) skills are executable in-session; the
       // computer skill is reachable solely through run_task delegation.
-      const directIds = new Set(directRealtimeSkills(config).map((s) => s.id));
+      const directIds = new Set(directRealtimeSkills(INSTALLED_SKILLS, config).map((s) => s.id));
       const tools = buildToolSet({
+        skills: INSTALLED_SKILLS,
         config,
         requestPermission: makePermissionRequester(sender),
         include: (skill) => directIds.has(skill.id),
@@ -645,7 +648,7 @@ function registerIpc() {
         model: config.realtime.model,
         voice: config.realtime.voice,
         instructions: buildRealtimeInstructions({ config, briefing, skillPrompts }),
-        toolDefs: buildRealtimeToolDefs(config),
+        toolDefs: buildRealtimeToolDefs(INSTALLED_SKILLS, config),
         tools,
         transcribesInput: modelMeta?.transcribes ?? true,
         notify: (notice) => {

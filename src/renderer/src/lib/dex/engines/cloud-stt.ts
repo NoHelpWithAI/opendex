@@ -1,4 +1,4 @@
-import type { SttProvider } from "../../../../../main/config/schema";
+import type { SttProvider } from "../../../../../contracts/schema";
 import type { CaptureOptions, SttEngine } from "./types";
 import { captureUtterance } from "./frame-capture";
 import { encodeWav } from "./wav";

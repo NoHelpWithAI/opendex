@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import type { PermissionRequestPayload } from "../../../main/ipc/channels";
-import type { PermissionDecision } from "../../../main/agent/permissions";
+import type { PermissionRequestPayload } from "../../../contracts/channels";
+import type { PermissionDecision } from "../../../contracts/channels";
 
 // The sensitive-tool confirmation. It renders as a plain card that fills its own
 // dedicated popup window (see createPermissionWindow), so there's no full-screen

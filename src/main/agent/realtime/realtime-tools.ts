@@ -4,9 +4,10 @@
 // image-returning skills (computer) are reachable only through run_task, which
 // delegates to the pipeline agent — realtime sessions take no image input.
 import { z } from "zod";
-import { BUILTIN_SKILLS, isSkillEnabled } from "../../../skills/registry";
-import { RUN_TASK_TOOL } from "../../ipc/channels";
-import type { OpenDexConfig } from "../../config/schema";
+import { isSkillEnabled } from "../../../skills/registry";
+import type { Skill } from "../../../skills/types";
+import { RUN_TASK_TOOL } from "../../../contracts/channels";
+import type { OpenDexConfig } from "../../../contracts/schema";
 
 /** One tool declared to the realtime session, in the wire shape the normalized
  *  session config expects (JSON Schema parameters, not zod). */
@@ -36,22 +37,25 @@ const RUN_TASK_DEF: RealtimeToolDef = {
 };
 
 /** Skills whose tools a realtime session may call directly. */
-export function directRealtimeSkills(config: OpenDexConfig) {
-  return BUILTIN_SKILLS.filter((s) => isSkillEnabled(s, config) && !s.imageResults);
+export function directRealtimeSkills(skills: readonly Skill[], config: OpenDexConfig) {
+  return skills.filter((s) => isSkillEnabled(s, config) && !s.imageResults);
 }
 
 /** The full tool list for a session: direct skill tools + run_task. run_task is
  *  only offered when the computer skill is enabled (there is nothing to
  *  delegate to otherwise — the direct tools already cover the rest). */
-export function buildRealtimeToolDefs(config: OpenDexConfig): RealtimeToolDef[] {
-  const defs: RealtimeToolDef[] = directRealtimeSkills(config).flatMap((skill) =>
+export function buildRealtimeToolDefs(
+  skills: readonly Skill[],
+  config: OpenDexConfig,
+): RealtimeToolDef[] {
+  const defs: RealtimeToolDef[] = directRealtimeSkills(skills, config).flatMap((skill) =>
     skill.tools.map((t) => ({
       name: t.name,
       description: t.description,
       parameters: z.toJSONSchema(t.inputSchema),
     })),
   );
-  const delegatable = BUILTIN_SKILLS.some(
+  const delegatable = skills.some(
     (s) => isSkillEnabled(s, config) && s.imageResults,
   );
   if (delegatable) defs.push(RUN_TASK_DEF);

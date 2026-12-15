@@ -8,7 +8,6 @@ import {
 } from "@nut-tree-fork/nut-js";
 import { clipboard, systemPreferences } from "electron";
 import { z } from "zod";
-import { getConfig } from "../../main/config/store";
 import {
   captureScreen,
   captureStable,
@@ -17,7 +16,7 @@ import {
   type Screenshot,
 } from "./screen-capture";
 import { meta, TOOLS } from "./meta";
-import type { Skill, SkillTool, ToModelOutput } from "../types";
+import type { Skill, SkillContext, SkillTool, ToModelOutput } from "../types";
 
 // nut.js defaults are slow & jittery; tighten them once on first use.
 let configured = false;
@@ -61,11 +60,13 @@ let lastShot: Screenshot | null = null;
 // didn't alter the screen.
 let lastSentSig: Uint8Array | null = null;
 
-/** Move the cursor to a screenshot-space point, animating per config. */
-async function moveTo(x: number, y: number): Promise<void> {
+/** Whether cursor moves animate (Settings → Skills), read from the turn's config. */
+const animates = (ctx: SkillContext) => ctx.config.computer?.animateCursor ?? true;
+
+/** Move the cursor to a screenshot-space point, animating or jumping. */
+async function moveTo(x: number, y: number, animate: boolean): Promise<void> {
   const ref = lastShot;
   const p = ref ? toScreenPoint(x, y, ref) : { x, y };
-  const animate = getConfig().computer?.animateCursor ?? true;
   if (animate) await mouse.move(straightTo(new Point(p.x, p.y)));
   else await mouse.setPosition(new Point(p.x, p.y));
 }
@@ -262,14 +263,14 @@ const tools: SkillTool[] = [
       button?: "left" | "right" | "middle";
       double?: boolean;
       screenshot?: boolean;
-    }): Promise<ActionResult> => {
+    }, ctx: SkillContext): Promise<ActionResult> => {
       const access = ensureInputAccess();
       if ("error" in access) return access;
       ensureConfigured();
       // Coordinates are optional: when both are given, move there first; when
       // omitted, click wherever the cursor already is (no move).
       const hasPoint = x != null && y != null;
-      if (hasPoint) await moveTo(x, y);
+      if (hasPoint) await moveTo(x, y, animates(ctx));
       const btn = buttonOf(button);
       if (double) await mouse.doubleClick(btn);
       else await mouse.click(btn);
@@ -288,11 +289,11 @@ const tools: SkillTool[] = [
       const { x, y } = i as { x: number; y: number };
       return `Move mouse to (${x}, ${y})`;
     },
-    execute: async ({ x, y }: { x: number; y: number }): Promise<ActionResult> => {
+    execute: async ({ x, y }: { x: number; y: number }, ctx: SkillContext): Promise<ActionResult> => {
       const access = ensureInputAccess();
       if ("error" in access) return access;
       ensureConfigured();
-      await moveTo(x, y);
+      await moveTo(x, y, animates(ctx));
       return { ok: true, message: `Moved mouse to (${x}, ${y}).` };
     },
   },
@@ -327,12 +328,12 @@ const tools: SkillTool[] = [
       toY: number;
       button?: "left" | "right" | "middle";
       screenshot?: boolean;
-    }): Promise<ActionResult> => {
+    }, ctx: SkillContext): Promise<ActionResult> => {
       const access = ensureInputAccess();
       if ("error" in access) return access;
       ensureConfigured();
       const btn = buttonOf(button);
-      if (fromX != null && fromY != null) await moveTo(fromX, fromY);
+      if (fromX != null && fromY != null) await moveTo(fromX, fromY, animates(ctx));
       const ref = lastShot;
       const target = ref ? toScreenPoint(toX, toY, ref) : { x: toX, y: toY };
       // Press, animate the move (so intermediate positions register), release.
@@ -428,11 +429,11 @@ const tools: SkillTool[] = [
       x?: number;
       y?: number;
       screenshot?: boolean;
-    }): Promise<ActionResult> => {
+    }, ctx: SkillContext): Promise<ActionResult> => {
       const access = ensureInputAccess();
       if ("error" in access) return access;
       ensureConfigured();
-      if (x != null && y != null) await moveTo(x, y);
+      if (x != null && y != null) await moveTo(x, y, animates(ctx));
       const n = amount ?? 5;
       if (direction === "up") await mouse.scrollUp(n);
       else if (direction === "down") await mouse.scrollDown(n);

@@ -13,15 +13,15 @@ import {
   type UpdateStatusPayload,
   type ViewCommand,
   type WindowMode,
-} from "../main/ipc/channels";
-import type { PermissionDecision } from "../main/agent/permissions";
+} from "../contracts/channels";
+import type { PermissionDecision } from "../contracts/channels";
 import type {
   DeepPartial,
   OpenDexConfig,
   PublicConfig,
   SecretName,
   SttProvider,
-} from "../main/config/schema";
+} from "../contracts/schema";
 
 export interface ChatRequest {
   messages: ChatMessage[];

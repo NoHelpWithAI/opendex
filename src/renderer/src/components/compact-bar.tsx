@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ToolCardLayer } from "@skills/tool-card-layer";
 import type { DexStatus } from "@/lib/dex/state";
 import { cn } from "@/lib/utils";
-import type { SessionToolInvocation } from "../../../main/ipc/channels";
+import type { SessionToolInvocation } from "../../../contracts/channels";
 
 // Notch sizing (px). The window stays screen-centered, so a fixed center gap
 // always lands under the physical laptop notch and the two wings (flex-1, equal

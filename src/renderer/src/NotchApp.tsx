@@ -4,7 +4,7 @@ import { StatusDot } from "@/components/status-bar";
 import { getDexTheme } from "@/components/themes/registry";
 import { getToolView } from "@skills/tool-views";
 import type { DexStatus } from "@/lib/dex/state";
-import type { SessionState } from "../../main/ipc/channels";
+import type { SessionState } from "../../contracts/channels";
 
 // The latest sentence (or in-progress fragment) of `text`, so the one-line notch
 // shows the sentence currently being spoken from its start, advancing as TTS

@@ -25,9 +25,9 @@ import {
   RUN_TASK_TOOL,
   type ToolCallEvent,
   type ToolResultEvent,
-} from "../../../../main/ipc/channels";
-import type { ChatMessage } from "../../../../main/agent/chat";
-import type { SttProvider, VoiceMode, WakeMode } from "../../../../main/config/schema";
+} from "../../../../contracts/channels";
+import type { ChatMessage } from "../../../../contracts/channels";
+import type { SttProvider, VoiceMode, WakeMode } from "../../../../contracts/schema";
 
 export interface ModelLoadingState {
   active: boolean;

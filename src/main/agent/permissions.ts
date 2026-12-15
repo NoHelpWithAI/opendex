@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import type { WebContents } from "electron";
-import type { PermissionRequestPayload } from "../ipc/channels";
+import type { PermissionRequestPayload } from "../../contracts/channels";
 import { getConfig, updateConfig } from "../config/store";
 import type { PermissionRequester } from "../../skills/types";
 
-export type PermissionDecision = "allow_once" | "always" | "deny" | "never";
+import type { PermissionDecision } from "../../contracts/channels";
+export type { PermissionDecision };
 
 // Auto-deny a prompt the user never answers, so a tool loop can't hang forever
 // (e.g. the renderer is killed mid-prompt, or the user walks away).

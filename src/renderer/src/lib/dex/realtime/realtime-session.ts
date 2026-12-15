@@ -13,7 +13,7 @@ import type {
   RealtimeStartResult,
   ToolCallEvent,
   ToolResultEvent,
-} from "../../../../../main/ipc/channels";
+} from "../../../../../contracts/channels";
 
 export type RealtimeDisconnectReason = "idle" | "server" | "error" | "ended";
 

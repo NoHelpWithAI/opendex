@@ -3,7 +3,7 @@
 import { config as loadEnv } from "dotenv";
 import { streamChat } from "../src/main/agent/chat";
 import { buildSystemPrompt } from "../src/main/agent/system-prompt";
-import { DEFAULT_CONFIG } from "../src/main/config/schema";
+import { DEFAULT_CONFIG } from "../src/contracts/schema";
 
 loadEnv();
 

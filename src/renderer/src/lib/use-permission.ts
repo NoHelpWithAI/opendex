@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { PermissionRequestPayload } from "../../../main/ipc/channels";
-import type { PermissionDecision } from "../../../main/agent/permissions";
+import type { PermissionRequestPayload } from "../../../contracts/channels";
+import type { PermissionDecision } from "../../../contracts/channels";
 
 export interface UsePermissionResult {
   current: PermissionRequestPayload | null;

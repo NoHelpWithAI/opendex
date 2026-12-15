@@ -1,8 +1,15 @@
 // Shared IPC channel names + payload types. Imported by both the main process
 // (handlers) and the preload bridge so the contract stays in one place.
 
-import type { ChatMessage } from "../agent/chat";
-import type { WindowMode } from "../config/schema";
+import type { ModelMessage } from "ai";
+import type { WindowMode } from "./schema";
+
+// Conversation messages are full ModelMessages so tool calls + tool results are
+// carried across turns. Type-only import: contracts stay runtime-dependency-free.
+export type ChatMessage = ModelMessage;
+
+/** A user's answer to a sensitive-tool permission prompt. */
+export type PermissionDecision = "allow_once" | "always" | "deny" | "never";
 
 export const IPC = {
   chatStart: "chat:start",
@@ -218,4 +225,3 @@ export interface PermissionRequestPayload {
   detail: string;
 }
 
-export type { ChatMessage };

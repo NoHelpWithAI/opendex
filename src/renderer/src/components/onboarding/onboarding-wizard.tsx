@@ -5,7 +5,7 @@ import type {
   OpenDexConfig,
   PublicConfig,
   SecretName,
-} from "../../../../main/config/schema";
+} from "../../../../contracts/schema";
 import {
   SecretField,
   SegmentedControl,
@@ -24,7 +24,7 @@ import { ThemePicker } from "@/components/themes/theme-picker";
 import {
   REALTIME_MODELS,
   getRealtimeModelMeta,
-} from "../../../../main/config/realtime-models";
+} from "../../../../contracts/realtime-models";
 import { AudioWaveform, Dot, Pencil, SlidersHorizontal } from "lucide-react";
 
 interface Step {

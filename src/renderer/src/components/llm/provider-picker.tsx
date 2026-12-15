@@ -6,12 +6,12 @@ import type {
   OpenDexConfig,
   PublicConfig,
   SecretName,
-} from "../../../../main/config/schema";
+} from "../../../../contracts/schema";
 import {
   LLM_PROVIDERS,
   getProviderMeta,
   type LlmProviderMeta,
-} from "../../../../main/config/llm-providers";
+} from "../../../../contracts/llm-providers";
 import { SecretField, SelectField, TextField } from "../ui/fields";
 
 /** Per-provider glyph — conveys the kind at a glance (on-device / key / cloud). */

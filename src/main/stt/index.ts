@@ -1,4 +1,4 @@
-import type { SttProvider } from "../config/schema";
+import type { SttProvider } from "../../contracts/schema";
 import { transcribeOpenAI } from "./openai";
 
 // Provider switch for cloud transcription. Web Speech is handled entirely in

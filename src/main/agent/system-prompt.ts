@@ -1,5 +1,5 @@
 import { BRIEFING_FACTS } from "./briefing-data";
-import type { OpenDexConfig, UserGender } from "../config/schema";
+import type { OpenDexConfig, UserGender } from "../../contracts/schema";
 
 // The default character description (everything before the address rule + the
 // fixed spoken-output rules). Used when the user hasn't written a custom persona.

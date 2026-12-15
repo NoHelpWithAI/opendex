@@ -1,4 +1,4 @@
-import { RUN_TASK_TOOL, type ToolCallEvent } from "../../../main/ipc/channels";
+import { RUN_TASK_TOOL, type ToolCallEvent } from "../../../contracts/channels";
 import { getToolView } from "@skills/tool-views";
 
 export interface ToolActivityLabel {

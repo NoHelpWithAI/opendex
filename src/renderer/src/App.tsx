@@ -4,8 +4,8 @@ import { UpdateBanner } from "@/components/update-banner";
 import { getDexTheme } from "@/components/themes/registry";
 import { useConfig } from "@/lib/use-config";
 import { useDex, type UseDexOptions } from "@/lib/dex/use-dex";
-import type { PublicConfig } from "../../main/config/schema";
-import type { OpenDexConfig } from "../../main/config/schema";
+import type { PublicConfig } from "../../contracts/schema";
+import type { OpenDexConfig } from "../../contracts/schema";
 
 export function App() {
   const { data, loading, setConfig, setSecret, completeOnboarding } = useConfig();

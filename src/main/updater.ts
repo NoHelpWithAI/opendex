@@ -2,7 +2,7 @@ import { app, BrowserWindow, dialog } from "electron";
 import log from "electron-log";
 import electronUpdater from "electron-updater";
 import { track } from "./analytics";
-import { IPC, type UpdateStatusPayload } from "./ipc/channels";
+import { IPC, type UpdateStatusPayload } from "../contracts/channels";
 
 // electron-updater ships CommonJS; pull autoUpdater off the default export so
 // it works under our ESM/electron-vite build.

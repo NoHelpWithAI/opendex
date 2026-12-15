@@ -90,16 +90,20 @@ export const weatherSkill: Skill = {
 };
 ```
 
-Then register it (one line) in `src/skills/registry.ts`:
+Then register it (one line) in `src/main/skills.ts`, the list of skills the app ships:
 
 ```ts
-import { weatherSkill } from "./weather/skill";
-export const BUILTIN_SKILLS: Skill[] = [/* … */ weatherSkill];
+import { weatherSkill } from "../skills/weather/skill";
+export const INSTALLED_SKILLS: readonly Skill[] = [/* … */ weatherSkill];
 ```
 
-> Why one explicit line and not auto-discovery? The main registry is also loaded
-> by `pnpm smoke:chat` (via `tsx`), which doesn't transform `import.meta.glob`.
+> Why one explicit line and not auto-discovery? The list is also loaded by
+> `pnpm smoke:chat` (via `tsx`), which doesn't transform `import.meta.glob`.
 > Explicit imports keep the smoke test working — and make the tool set obvious.
+
+Need app state inside a tool (e.g. a config flag)? Take the second `execute`
+argument, a `SkillContext` (`{ config }`), instead of importing from `src/main/` —
+skills never reach into the main process.
 
 ### 3. `view.tsx` — labels + result card (renderer, optional)
 
