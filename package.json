@@ -17,6 +17,7 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "build:host": "tsx scripts/build-host.ts",
+    "mac": "open apple/OpenDex.xcodeproj",
     "start": "electron-vite preview",
     "typecheck": "tsc --noEmit",
     "smoke:chat": "tsx scripts/smoke-chat.ts",

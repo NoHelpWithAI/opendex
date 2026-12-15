@@ -102,25 +102,34 @@ final class AgentHost: @unchecked Sendable {
         let env = ProcessInfo.processInfo.environment
         let fm = FileManager.default
         let resources = Bundle.main.resourceURL
+        // apple/Sources/OpenDex/AgentHost.swift → repo root (development builds).
+        let repoRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
 
         let scriptCandidates: [URL] = [
             env["OPENDEX_HOST_SCRIPT"].map { URL(fileURLWithPath: $0) },
             resources?.appendingPathComponent("agent-host/host.mjs"),
+            repoRoot.appendingPathComponent("out/host/host.mjs"),
             URL(fileURLWithPath: fm.currentDirectoryPath).appendingPathComponent("../out/host/host.mjs").standardized,
-            URL(fileURLWithPath: fm.currentDirectoryPath).appendingPathComponent("out/host/host.mjs"),
         ].compactMap { $0 }
         guard let script = scriptCandidates.first(where: { fm.fileExists(atPath: $0.path) }) else {
-            throw HostError.missingRuntime("Agent host not found. Run `pnpm build:host` in the repo root, or set OPENDEX_HOST_SCRIPT.")
+            throw HostError.missingRuntime("Agent host not found. Build the app in Xcode once (it builds the host), or run `pnpm build:host` in the repo.")
         }
 
+        // The Xcode build records which Node it built with (node-path.txt).
+        let recordedNode = resources
+            .flatMap { try? String(contentsOf: $0.appendingPathComponent("node-path.txt"), encoding: .utf8) }
+            .map { URL(fileURLWithPath: $0.trimmingCharacters(in: .whitespacesAndNewlines)) }
         let nodeCandidates: [URL] = [
             env["OPENDEX_NODE"].map { URL(fileURLWithPath: $0) },
             resources?.appendingPathComponent("node"),
+            recordedNode,
             URL(fileURLWithPath: "/opt/homebrew/bin/node"),
             URL(fileURLWithPath: "/usr/local/bin/node"),
         ].compactMap { $0 }
         guard let node = nodeCandidates.first(where: { fm.isExecutableFile(atPath: $0.path) }) else {
-            throw HostError.missingRuntime("Node.js not found. Install Node 20+ or set OPENDEX_NODE.")
+            throw HostError.missingRuntime("Node.js not found. Install it (brew install node) and build again.")
         }
         return (node, script)
     }

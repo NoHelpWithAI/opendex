@@ -18,47 +18,26 @@ URLs and files.
 The wire protocol is `src/contracts/host-protocol.ts`; its Swift mirror is
 `Sources/OpenDex/HostModels.swift` + `AgentHost.swift`.
 
-## Requirements
+## Run it in Xcode
 
-- macOS 14 Sonoma or later
-- Xcode 15+ (or the Command Line Tools with Swift 5.9+)
-- Node 20+ and pnpm, for building the agent host
+You need Xcode 15+ (macOS 14 Sonoma or later) and Node.js (`brew install node`).
 
-## Run it
+1. Open `apple/OpenDex.xcodeproj` (double-click it, or `pnpm mac` from the repo).
+2. Press **Run** (⌘R).
 
-From the repo root:
+That's it. The first build installs the JavaScript dependencies and builds the
+agent host for you (the "Build agent host" step); later builds are quick. No
+Apple developer account is needed: the app is signed to run locally.
 
-```bash
-pnpm install
-```
+If the build says Node.js wasn't found, install it and press Run again.
 
-```bash
-pnpm build:host
-```
+### Other ways to build
 
-Text-only development run (no microphone):
-
-```bash
-cd apple && swift run
-```
-
-Full app with voice input. A bare `swift run` binary has no Info.plist, so macOS
-refuses microphone and speech-recognition access; the bundled app has the
-usage strings:
-
-```bash
-apple/scripts/build-app.sh
-```
-
-```bash
-open apple/build/OpenDex.app
-```
-
-The bundle script downloads an official Node build once (Homebrew's `node` isn't
-portable), signs ad-hoc, and puts the result in `apple/build/`. Set
-`SIGN_IDENTITY` to sign with a Developer ID.
-
-Open Xcode on `apple/Package.swift` if you prefer an IDE.
+- Signed, self-contained `.app` with its own Node runtime (to copy to another
+  Mac): `apple/scripts/build-app.sh` → `apple/build/OpenDex.app`. Set
+  `SIGN_IDENTITY` to sign with a Developer ID.
+- Command line, text only (a bare binary has no Info.plist, so macOS blocks the
+  microphone): `pnpm build:host`, then `cd apple && swift run`.
 
 ## First launch
 

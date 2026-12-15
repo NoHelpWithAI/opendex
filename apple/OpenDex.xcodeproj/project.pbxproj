@@ -1,0 +1,314 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F68F652578F74CBB303A550B /* AgentHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D576DAF2A9DAC8B80B4995C /* AgentHost.swift */; };
+		D8C36AF147F1D635B0D30794 /* AssistantSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49DBDAB978B16C72816DA9EF /* AssistantSession.swift */; };
+		8CA196D66A05C09DB3E448B2 /* GlobalHotkey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 146CB9B1D2623525C6F3248B /* GlobalHotkey.swift */; };
+		D73065F647B8B073C11206F7 /* HostModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAE971785F3A5120760372A1 /* HostModels.swift */; };
+		B315CFFABBD4E0FE50562A37 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94557021D277BA8E184FC35 /* Keychain.swift */; };
+		E5CE96FC9D16D36A99088B5A /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF7F3EE613E9A297469F83D2 /* MainView.swift */; };
+		8FD417D833F1F9095382EE74 /* OpenDexApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31739CC5FE363886B3AEAD08 /* OpenDexApp.swift */; };
+		54EBA6E841AFBE105A38D4BE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 494012501AD454939A4E67E0 /* SettingsView.swift */; };
+		AE2E2B1A57959B2A15B5884E /* SpeechInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43C06242D188E2D296CE1DB /* SpeechInput.swift */; };
+		7F1FD2FC3DC96E4E468633A0 /* SpeechOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E49569A3E2829BF7DD4DF21 /* SpeechOutput.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		4EE10481494F7874AA365F8D /* OpenDex.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenDex.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E068AFE4DD0112ECF4F53EF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		067AF416644F526E407AADCB /* OpenDex.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenDex.entitlements; sourceTree = "<group>"; };
+		75C3B2C4CBC135FBB2E0CE3B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		5D576DAF2A9DAC8B80B4995C /* AgentHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentHost.swift; sourceTree = "<group>"; };
+		49DBDAB978B16C72816DA9EF /* AssistantSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssistantSession.swift; sourceTree = "<group>"; };
+		146CB9B1D2623525C6F3248B /* GlobalHotkey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkey.swift; sourceTree = "<group>"; };
+		AAE971785F3A5120760372A1 /* HostModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostModels.swift; sourceTree = "<group>"; };
+		E94557021D277BA8E184FC35 /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
+		AF7F3EE613E9A297469F83D2 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		31739CC5FE363886B3AEAD08 /* OpenDexApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenDexApp.swift; sourceTree = "<group>"; };
+		494012501AD454939A4E67E0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F43C06242D188E2D296CE1DB /* SpeechInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechInput.swift; sourceTree = "<group>"; };
+		2E49569A3E2829BF7DD4DF21 /* SpeechOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechOutput.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4FCBC29864E7C7752B7E193F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		71DC27D9F8E3B109C877BFC4 = {
+			isa = PBXGroup;
+			children = (
+				75C3B2C4CBC135FBB2E0CE3B /* README.md */,
+				9D34C8F2BB001328215BDCA5 /* OpenDex */,
+				CB9A8836B78344E6DA06752D /* Bundle */,
+				113236722DEE1DC96F378B9D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9D34C8F2BB001328215BDCA5 /* OpenDex */ = {
+			isa = PBXGroup;
+			children = (
+				5D576DAF2A9DAC8B80B4995C /* AgentHost.swift */,
+				49DBDAB978B16C72816DA9EF /* AssistantSession.swift */,
+				146CB9B1D2623525C6F3248B /* GlobalHotkey.swift */,
+				AAE971785F3A5120760372A1 /* HostModels.swift */,
+				E94557021D277BA8E184FC35 /* Keychain.swift */,
+				AF7F3EE613E9A297469F83D2 /* MainView.swift */,
+				31739CC5FE363886B3AEAD08 /* OpenDexApp.swift */,
+				494012501AD454939A4E67E0 /* SettingsView.swift */,
+				F43C06242D188E2D296CE1DB /* SpeechInput.swift */,
+				2E49569A3E2829BF7DD4DF21 /* SpeechOutput.swift */,
+			);
+			name = OpenDex;
+			path = Sources/OpenDex;
+			sourceTree = "<group>";
+		};
+		CB9A8836B78344E6DA06752D /* Bundle */ = {
+			isa = PBXGroup;
+			children = (
+				6E068AFE4DD0112ECF4F53EF /* Info.plist */,
+				067AF416644F526E407AADCB /* OpenDex.entitlements */,
+			);
+			path = Bundle;
+			sourceTree = "<group>";
+		};
+		113236722DEE1DC96F378B9D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4EE10481494F7874AA365F8D /* OpenDex.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* OpenDex */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 449CDAD090025738145986EB /* Build configuration list for PBXNativeTarget "OpenDex" */;
+			buildPhases = (
+				C197A1D4E0DE673615AC32CB /* Sources */,
+				4FCBC29864E7C7752B7E193F /* Frameworks */,
+				8A6A452CEE30B0908A47D41D /* Resources */,
+				BDF9127557231288CC1CDEA0 /* Build agent host */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenDex;
+			productName = OpenDex;
+			productReference = 4EE10481494F7874AA365F8D /* OpenDex.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = CE36D6306C17890370B358E3 /* Build configuration list for PBXProject "OpenDex" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 71DC27D9F8E3B109C877BFC4;
+			productRefGroup = 113236722DEE1DC96F378B9D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* OpenDex */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8A6A452CEE30B0908A47D41D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		BDF9127557231288CC1CDEA0 /* Build agent host */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build agent host";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n# Builds the TypeScript agent host and puts it inside the app. Installs the\n# repo's JS dependencies the first time. Runs on every build (fast when cached).\nexport PATH=\"/opt/homebrew/bin:/usr/local/bin:$HOME/.volta/bin:$HOME/Library/pnpm:$HOME/.local/share/pnpm:$PATH\"\nif [ -s \"$HOME/.nvm/nvm.sh\" ]; then . \"$HOME/.nvm/nvm.sh\" >/dev/null 2>&1 || true; fi\nNODE=\"$(command -v node || true)\"\nif [ -z \"$NODE\" ]; then\n  echo \"error: Node.js was not found. Install it with 'brew install node' (or from nodejs.org), then build again.\"\n  exit 1\nfi\ncd \"$SRCROOT/..\"\nif command -v pnpm >/dev/null 2>&1; then PNPM=\"pnpm\"; else PNPM=\"npx --yes pnpm@10.8.1\"; fi\nif [ ! -d node_modules ]; then\n  echo \"Installing JavaScript dependencies (first build only)…\"\n  $PNPM install --frozen-lockfile --ignore-scripts\nfi\n$PNPM build:host\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nmkdir -p \"$DEST/agent-host\"\ncp out/host/host.mjs \"$DEST/agent-host/host.mjs\"\nprintf '%s' \"$NODE\" > \"$DEST/node-path.txt\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C197A1D4E0DE673615AC32CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F68F652578F74CBB303A550B /* AgentHost.swift in Sources */,
+				D8C36AF147F1D635B0D30794 /* AssistantSession.swift in Sources */,
+				8CA196D66A05C09DB3E448B2 /* GlobalHotkey.swift in Sources */,
+				D73065F647B8B073C11206F7 /* HostModels.swift in Sources */,
+				B315CFFABBD4E0FE50562A37 /* Keychain.swift in Sources */,
+				E5CE96FC9D16D36A99088B5A /* MainView.swift in Sources */,
+				8FD417D833F1F9095382EE74 /* OpenDexApp.swift in Sources */,
+				54EBA6E841AFBE105A38D4BE /* SettingsView.swift in Sources */,
+				AE2E2B1A57959B2A15B5884E /* SpeechInput.swift in Sources */,
+				7F1FD2FC3DC96E4E468633A0 /* SpeechOutput.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		27215BEB910BA504F03CFB6F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2FDC84E905F8E643EE1884BD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5AF3EE45171718374DFFC705 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = Bundle/OpenDex.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Bundle/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.1.14;
+				PRODUCT_BUNDLE_IDENTIFIER = io.opendex.mac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		5CFA188EA7F352255591A33B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_ENTITLEMENTS = Bundle/OpenDex.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Bundle/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.1.14;
+				PRODUCT_BUNDLE_IDENTIFIER = io.opendex.mac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CE36D6306C17890370B358E3 /* Build configuration list for PBXProject "OpenDex" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				27215BEB910BA504F03CFB6F /* Debug */,
+				2FDC84E905F8E643EE1884BD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		449CDAD090025738145986EB /* Build configuration list for PBXNativeTarget "OpenDex" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5AF3EE45171718374DFFC705 /* Debug */,
+				5CFA188EA7F352255591A33B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

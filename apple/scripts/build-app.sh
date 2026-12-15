@@ -26,7 +26,7 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/agent-host"
 cp "$BIN_DIR/OpenDex" "$APP/Contents/MacOS/OpenDex"
 VERSION="$(node -p "require('$ROOT/package.json').version")"
-sed "s/__VERSION__/$VERSION/g" "$APPLE/Bundle/Info.plist" > "$APP/Contents/Info.plist"
+sed "s/\$(MARKETING_VERSION)/$VERSION/g" "$APPLE/Bundle/Info.plist" > "$APP/Contents/Info.plist"
 cp "$ROOT/out/host/host.mjs" "$APP/Contents/Resources/agent-host/host.mjs"
 
 # Node runtime. Homebrew's node links against Homebrew dylibs and isn't
