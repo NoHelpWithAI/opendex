@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>OpenDex</string>
+	<key>CFBundleDisplayName</key>
+	<string>OpenDex</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.opendex.mac</string>
+	<key>CFBundleExecutable</key>
+	<string>OpenDex</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__VERSION__</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>OpenDex listens to your voice commands when you press the talk hotkey.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>OpenDex turns your spoken commands into text, on-device when possible.</string>
+</dict>
+</plist>

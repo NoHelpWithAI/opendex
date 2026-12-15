@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from "ai";
 import type { OpenDexConfig } from "../contracts/schema";
-import type { PermissionRequester, Skill, SkillContext, SkillMeta } from "./types";
+import type { DesktopActions, PermissionRequester, Skill, SkillContext, SkillMeta } from "./types";
 
 // The skills SDK: turns a list of skills into the agent's tool set. It owns no
 // skill list itself — the host app passes the skills it ships (see
@@ -31,16 +31,18 @@ export function skillSystemPrompts(skills: readonly Skill[], config: OpenDexConf
 export function buildToolSet({
   skills,
   config,
+  desktop,
   requestPermission,
   include,
 }: {
   skills: readonly Skill[];
   config: OpenDexConfig;
+  desktop: DesktopActions;
   requestPermission: PermissionRequester;
   include?: (skill: Skill) => boolean;
 }): ToolSet {
   const set: ToolSet = {};
-  const ctx: SkillContext = { config };
+  const ctx: SkillContext = { config, desktop };
 
   for (const skill of skills) {
     if (!isSkillEnabled(skill, config)) continue;

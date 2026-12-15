@@ -1,8 +1,7 @@
 import { spawn } from "node:child_process";
-import { shell } from "electron";
 import { z } from "zod";
 import { meta, TOOLS } from "./meta";
-import type { Skill } from "../types";
+import type { Skill, SkillContext } from "../types";
 
 function launchApp(name: string): Promise<{ ok: true } | { error: string }> {
   return new Promise((resolve) => {
@@ -50,11 +49,11 @@ export const openSkill: Skill = {
         url: z.string().describe("An http(s) or mailto URL."),
       }),
       summarize: (i) => `Open URL: ${(i as { url: string }).url}`,
-      execute: async ({ url }: { url: string }) => {
+      execute: async ({ url }: { url: string }, ctx: SkillContext) => {
         if (!/^(https?:|mailto:)/i.test(url)) {
           return { error: "Only http(s) and mailto URLs are allowed." };
         }
-        await shell.openExternal(url);
+        await ctx.desktop.openExternal(url);
         return { ok: true, opened: url };
       },
     },
@@ -77,8 +76,8 @@ export const openSkill: Skill = {
         path: z.string().describe("Absolute path to a file or folder."),
       }),
       summarize: (i) => `Open path: ${(i as { path: string }).path}`,
-      execute: async ({ path }: { path: string }) => {
-        const err = await shell.openPath(path); // "" on success
+      execute: async ({ path }: { path: string }, ctx: SkillContext) => {
+        const err = await ctx.desktop.openPath(path); // "" on success
         return err ? { error: err } : { ok: true, opened: path };
       },
     },

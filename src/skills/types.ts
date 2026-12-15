@@ -54,10 +54,22 @@ export interface Skill extends SkillMeta {
   systemPrompt?: string;
 }
 
+/** OS actions a skill may ask the host app to perform. Each host implements
+ *  them natively (Electron: `shell`; the Swift app: NSWorkspace over RPC), so
+ *  skills stay free of any UI-framework import. */
+export interface DesktopActions {
+  /** Open an http(s)/mailto URL in the default browser / mail client. */
+  openExternal(url: string): Promise<void>;
+  /** Open a file or folder; resolves "" on success, else an error message. */
+  openPath(path: string): Promise<string>;
+}
+
 /** Per-turn context the host hands every tool call. */
 export interface SkillContext {
   /** The config this turn runs with (already merged + current). */
   config: OpenDexConfig;
+  /** Host-provided OS actions. */
+  desktop: DesktopActions;
 }
 
 /** Asks the user to approve a sensitive action; resolves true if allowed. */

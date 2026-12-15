@@ -33,3 +33,8 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# native macOS app (apple/) build output
+/apple/.build/
+/apple/build/
+/apple/.swiftpm/

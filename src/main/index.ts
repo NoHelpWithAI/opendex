@@ -33,6 +33,13 @@ import { buildRealtimeToolDefs, directRealtimeSkills } from "./agent/realtime/re
 import { getRealtimeModelMeta } from "../contracts/realtime-models";
 import { buildToolSet, skillSystemPrompts } from "../skills/registry";
 import { INSTALLED_SKILLS } from "./skills";
+import type { DesktopActions } from "../skills/types";
+
+// OS actions skills may request (see SkillContext.desktop), backed by Electron.
+const ELECTRON_DESKTOP: DesktopActions = {
+  openExternal: (url) => shell.openExternal(url),
+  openPath: (path) => shell.openPath(path),
+};
 import {
   makePermissionRequester,
   pendingPermissions,
@@ -541,6 +548,7 @@ function registerIpc() {
     const tools = buildToolSet({
       skills: INSTALLED_SKILLS,
       config,
+      desktop: ELECTRON_DESKTOP,
       requestPermission: makePermissionRequester(sender),
     });
     try {
@@ -636,6 +644,7 @@ function registerIpc() {
       const tools = buildToolSet({
         skills: INSTALLED_SKILLS,
         config,
+        desktop: ELECTRON_DESKTOP,
         requestPermission: makePermissionRequester(sender),
         include: (skill) => directIds.has(skill.id),
       });
